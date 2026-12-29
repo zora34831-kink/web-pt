@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}
 .brand-symbol{width:39px;height:39px;background:#09070e;display:block;overflow:hidden;border-radius:5px;flex:0 0 auto}
 .brand-symbol img{display:block;width:100%;height:100%;object-fit:cover}
 .brand small{display:block;font-size:9px;letter-spacing:.19em;color:#78869a;margin-top:3px}
-.nav-links{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:700;color:#526176}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#526176}
 .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--orange)}
 .nav-cta{padding:12px 17px;border-radius:5px;background:var(--blue);color:#fff!important}
 .hero{position:relative;overflow:hidden;padding:96px 0 90px;background:linear-gradient(110deg,#f5f8fc 0%,#fff 66%)}
@@ -88,6 +88,11 @@ h1{font-size:clamp(42px,5.6vw,70px);line-height:1.03;letter-spacing:-.06em;color
 .project-link span{transition:transform .2s}.project-link:hover span{transform:translateX(5px)}
 .portfolio-note{margin:22px 0 0;color:#8290a2;font-size:11px;line-height:1.7}
 .contact{background:var(--navy);color:#fff;padding:76px 0}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.contact-actions .button{min-height:44px;padding:0 16px}
+.contact-actions .button-light{background:#fff;color:var(--navy)}
+.contact-actions .button-ghost{border-color:#ffffff65;color:#fff;background:transparent}
+.contact-actions .button-ghost:hover{background:#ffffff12}
 .contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
 .contact .section-label{color:#ffb16b}
 .contact .section-title{color:#fff;margin-bottom:12px}
@@ -108,8 +113,8 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 .hero-copy-block{animation:enter .8s both}.hero-art{animation:enter .9s .12s both}
 @keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:760px){.portfolio-head{display:block}.portfolio-head .section-intro{margin-top:14px}.portfolio-grid{grid-template-columns:1fr}.project-body p{min-height:unset}.wrap{width:min(100% - 36px,600px)}.site-header{height:70px}.nav-links{gap:15px;font-size:12px}.nav-cta{padding:10px 12px}.hero{padding:66px 0 58px}.hero-grid{grid-template-columns:1fr;gap:40px}.hero-art{min-height:270px}.art-frame{height:265px;width:100%;max-width:470px}.section{padding:68px 0}.about-layout{grid-template-columns:1fr;gap:25px}.services-heading{display:block}.services-heading .section-intro{margin-top:14px}.service-grid{grid-template-columns:1fr}.service-card{min-height:unset}.contact{padding:64px 0}.contact-layout{grid-template-columns:1fr;gap:30px}.footer-row{align-items:flex-start;flex-direction:column}}
-@media(max-width:420px){.project-visual{height:160px}.project-body{padding:20px}.brand{font-size:12px;gap:8px}.brand-symbol{width:34px;height:34px}.nav-links{gap:10px;font-size:11px}.nav-cta{padding:9px}.hero-art{min-height:240px}.art-frame{height:235px;padding:23px}.art-bottom{left:23px;right:23px;bottom:22px}.contact-list{grid-template-columns:1fr}.contact-card.address{grid-column:auto}}
+@media(max-width:760px){.nav-links{gap:10px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}.portfolio-head{display:block}.portfolio-head .section-intro{margin-top:14px}.portfolio-grid{grid-template-columns:1fr}.project-body p{min-height:unset}.wrap{width:min(100% - 36px,600px)}.site-header{height:70px}.nav-links{gap:15px;font-size:12px}.nav-cta{padding:10px 12px}.hero{padding:66px 0 58px}.hero-grid{grid-template-columns:1fr;gap:40px}.hero-art{min-height:270px}.art-frame{height:265px;width:100%;max-width:470px}.section{padding:68px 0}.about-layout{grid-template-columns:1fr;gap:25px}.services-heading{display:block}.services-heading .section-intro{margin-top:14px}.service-grid{grid-template-columns:1fr}.service-card{min-height:unset}.contact{padding:64px 0}.contact-layout{grid-template-columns:1fr;gap:30px}.footer-row{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.nav-links{gap:7px;font-size:10px}.nav-links a{white-space:nowrap}.project-visual{height:160px}.project-body{padding:20px}.brand{font-size:12px;gap:8px}.brand-symbol{width:34px;height:34px}.nav-links{gap:10px;font-size:11px}.nav-cta{padding:9px}.hero-art{min-height:240px}.art-frame{height:235px;padding:23px}.art-bottom{left:23px;right:23px;bottom:22px}.contact-list{grid-template-columns:1fr}.contact-card.address{grid-column:auto}}
 
 /* ZORA STORE identity card */
 .identity-section{padding:92px 0 100px;background:#f6f4fb;overflow:hidden}
@@ -151,7 +156,7 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 <body>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#beranda" aria-label="PT ZORA STORE INDONESIA"><span class="brand-symbol"><img src="assets/zora-store-logo.webp" alt="Logo ZORA STORE"></span><span>PT ZORA STORE<small>INDONESIA</small></span></a>
-<nav class="nav-links" aria-label="Navigasi"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#id-card">ID Card</a><a class="nav-cta" href="#kontak">Kontak</a></nav>
+<nav class="nav-links" aria-label="Navigasi"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#id-card">ID Card</a><a href="#bantuan">Bantuan</a><a href="#kerjasama">Kerjasama</a><a class="nav-cta" href="#kontak">Kontak</a></nav>
 </div></header>
 <main>
 <section class="hero" id="beranda"><div class="wrap hero-grid">
@@ -187,7 +192,7 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 </article>
 </div></section>
 <section class="contact" id="kontak"><div class="wrap contact-layout">
-<div class="reveal"><div class="section-label">Hubungi kami</div><h2 class="section-title">Mari bicarakan kebutuhan Anda.</h2><p class="section-intro">Hubungi PT ZORA STORE INDONESIA untuk pertanyaan mengenai layanan atau pembahasan kebutuhan proyek.</p></div>
+<div class="reveal"><div class="section-label">Hubungi kami</div><h2 class="section-title">Mari bicarakan kebutuhan Anda.</h2><p class="section-intro">Hubungi PT ZORA STORE INDONESIA untuk pertanyaan mengenai layanan, bantuan, atau pembahasan kerja sama.</p><div class="contact-actions"><a class="button button-light" href="https://wa.me/6285783231584?text=Halo%20ZORA%20STORE%2C%20saya%20membutuhkan%20bantuan." target="_blank" rel="noopener">Bantuan</a><a class="button button-ghost" href="https://wa.me/6285783231584?text=Halo%20ZORA%20STORE%2C%20saya%20ingin%20membahas%20kerja%20sama." target="_blank" rel="noopener">Kerjasama</a></div></div>
 <div class="contact-list reveal delay-a"><div class="contact-card"><span>Email</span><a href="mailto:ptzorastoreindonesia@gmail.com">ptzorastoreindonesia@gmail.com</a></div><div class="contact-card"><span>WhatsApp</span><a href="https://wa.me/6285783231584" target="_blank" rel="noopener">085783231584 (ZORA)</a></div><div class="contact-card address"><span>Alamat</span><strong>Sumatera Selatan, Indonesia</strong></div></div>
 </div></section>
 </main>
