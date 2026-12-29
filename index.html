@@ -16,8 +16,8 @@ a{color:inherit;text-decoration:none}
 .site-header{height:78px;position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:850;letter-spacing:.035em;color:var(--navy)}
-.brand-symbol{width:39px;height:39px;background:var(--navy);color:white;display:grid;place-items:center;border-radius:8px}
-.brand-symbol svg{width:23px;height:23px}
+.brand-symbol{width:39px;height:39px;background:#09070e;display:block;overflow:hidden;border-radius:5px;flex:0 0 auto}
+.brand-symbol img{display:block;width:100%;height:100%;object-fit:cover}
 .brand small{display:block;font-size:9px;letter-spacing:.19em;color:#78869a;margin-top:3px}
 .nav-links{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:700;color:#526176}
 .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--orange)}
@@ -123,7 +123,7 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 .id-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;font-weight:800;letter-spacing:.2em;color:#d8b6f6}
 .id-card-top span:last-child{border:1px solid #ffffff35;border-radius:99px;padding:8px 11px;letter-spacing:.12em}
 .id-card-main{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:center;margin-top:35px}
-.id-logo{height:210px;border:2px solid #fff;background:#09070e;display:grid;place-items:center;overflow:hidden;clip-path:polygon(0 12%,88% 0,78% 35%,100% 31%,88% 88%,43% 100%,48% 77%,0 92%);padding:0;filter:drop-shadow(0 12px 20px #0008)}
+.id-logo{height:210px;border:2px solid #fff;background:#09070e;display:grid;place-items:center;overflow:hidden;border-radius:0;clip-path:none;padding:0;filter:drop-shadow(0 12px 20px #0008)}
 .id-logo img{display:block;width:100%;height:100%;object-fit:cover}
 
 .id-details .id-eyebrow{font-size:10px;letter-spacing:.2em;color:#d8aaff;font-weight:800;margin-bottom:8px}
@@ -137,22 +137,20 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 @media(max-width:620px){.identity-section{padding:68px 0}.id-card{padding:23px 20px;min-height:unset;border-radius:14px}.id-card-main{grid-template-columns:1fr;gap:22px;margin-top:25px}.id-logo{width:160px;height:160px;margin:auto}.id-logo-inner strong{font-size:70px}.id-details h3{text-align:center;margin-bottom:20px}.id-details .id-eyebrow{text-align:center}.id-fields{gap:14px 15px}.id-field strong{font-size:12px}.id-card-bottom{margin-top:22px}}
 
 /* Subtle motion for the ZORA STORE identity card */
-.id-card{animation:idCardFloat 6s ease-in-out infinite;transform-origin:center}
+.id-card{animation:idCardFloat 7s cubic-bezier(.45,0,.55,1) infinite;transform-origin:center;will-change:transform}
 .id-card:before{animation:idOrbit 13s linear infinite}
 .id-card:after{animation:idGlow 5s ease-in-out infinite alternate}
-.id-logo img{animation:logoDrift 4.5s ease-in-out infinite;transform-origin:center}
 .id-card-top span:last-child{animation:chipPulse 3s ease-in-out infinite}
 @keyframes idCardFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(.35deg)}}
 @keyframes idOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes idGlow{from{opacity:.55;transform:scale(.88)}to{opacity:1;transform:scale(1.12)}}
-@keyframes logoDrift{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes chipPulse{0%,100%{border-color:#ffffff35;box-shadow:0 0 0 #c46aff00}50%{border-color:#d8aaffaa;box-shadow:0 0 16px #c46aff35}}
-@media(prefers-reduced-motion:reduce){.id-card,.id-card:before,.id-card:after,.id-logo img,.id-card-top span:last-child{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.id-card,.id-card:before,.id-card:after,.id-card-top span:last-child{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-<a class="brand" href="#beranda" aria-label="PT ZORA STORE INDONESIA"><span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 6h14L5 18h14"/></svg></span><span>PT ZORA STORE<small>INDONESIA</small></span></a>
+<a class="brand" href="#beranda" aria-label="PT ZORA STORE INDONESIA"><span class="brand-symbol"><img src="assets/zora-store-logo.webp" alt="Logo ZORA STORE"></span><span>PT ZORA STORE<small>INDONESIA</small></span></a>
 <nav class="nav-links" aria-label="Navigasi"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#id-card">ID Card</a><a class="nav-cta" href="#kontak">Kontak</a></nav>
 </div></header>
 <main>
