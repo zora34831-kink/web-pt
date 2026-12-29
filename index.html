@@ -151,12 +151,31 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 @keyframes idGlow{from{opacity:.55;transform:scale(.88)}to{opacity:1;transform:scale(1.12)}}
 @keyframes chipPulse{0%,100%{border-color:#ffffff35;box-shadow:0 0 0 #c46aff00}50%{border-color:#d8aaffaa;box-shadow:0 0 16px #c46aff35}}
 @media(prefers-reduced-motion:reduce){.id-card,.id-card:before,.id-card:after,.id-card-top span:last-child{animation:none!important;transition:none!important}}
+
+/* Hamburger navigation and support panel */
+.nav{position:relative}
+.menu-toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.menu-toggle svg{width:22px;height:22px}
+.menu-toggle[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav-links{display:none;position:absolute;z-index:20;right:0;top:calc(100% + 12px);width:min(340px,calc(100vw - 36px));padding:15px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 22px 55px #102d5924;flex-direction:column;align-items:stretch;gap:3px}
+.nav-links.is-open{display:flex}
+.nav-links a{padding:12px 13px;border-radius:4px}
+.nav-links a:hover{background:var(--pale)}
+.nav-links .nav-cta{margin-top:4px;text-align:center}
+.support-menu{margin-top:9px;padding:17px;border-radius:6px;background:#f5f7fb;border:1px solid var(--line)}
+.support-menu h3{margin:0 0 7px;color:var(--navy);font-size:17px}
+.support-menu p{margin:0 0 13px;color:var(--muted);font-size:12px;line-height:1.7}
+.support-qr{display:block;width:100%;max-width:210px;aspect-ratio:1;margin:0 auto 12px;background:#fff;border:1px solid #e1e6ef;padding:7px;image-rendering:auto}
+.support-caption{text-align:center;font-size:11px;color:#5e6d80;line-height:1.6}
+@media(max-width:760px){.nav-links{flex-wrap:nowrap;justify-content:flex-start}.nav-links a{white-space:normal}}
+
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#beranda" aria-label="PT ZORA STORE INDONESIA"><span class="brand-symbol"><img src="assets/zora-store-logo.webp" alt="Logo ZORA STORE"></span><span>PT ZORA STORE<small>INDONESIA</small></span></a>
-<nav class="nav-links" aria-label="Navigasi"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#id-card">ID Card</a><a href="#bantuan">Bantuan</a><a href="#kerjasama">Kerjasama</a><a class="nav-cta" href="#kontak">Kontak</a></nav>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav-links" id="mainMenu" aria-label="Navigasi"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#id-card">ID Card</a><a href="#bantuan">Bantuan</a><a href="#kerjasama">Kerjasama</a><a class="nav-cta" href="#kontak">Kontak</a><div class="support-menu"><h3>DUKUNG KAMI</h3><p>Dukungan Anda membantu operasional dan pengembangan layanan ZORA STORE.</p><img class="support-qr" src="data:image/png;base64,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" alt="QRIS dukungan untuk Toko Kelontong Zora"><div class="support-caption">Scan QRIS melalui aplikasi pembayaran yang mendukung QRIS.<br><strong>Toko Kelontong Zora</strong></div></div></nav>
 </div></header>
 <main>
 <section class="hero" id="beranda"><div class="wrap hero-grid">
@@ -199,6 +218,13 @@ footer{background:#0b2244;color:#aebbd0;padding:22px 0}
 <footer><div class="wrap footer-row"><span class="footer-brand">PT ZORA STORE INDONESIA</span><span>© <span id="year">2026</span> PT ZORA STORE INDONESIA</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const menuToggle=document.getElementById('menuToggle');
+const mainMenu=document.getElementById('mainMenu');
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Tutup menu':'Buka menu');mainMenu.classList.toggle('is-open',open)});
+mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainMenu.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Buka menu')}));
+document.addEventListener('click',e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target)){mainMenu.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Buka menu')}});
+
 const items=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');io.unobserve(entry.target)}})},{threshold:.13});items.forEach(item=>io.observe(item))}else{items.forEach(item=>item.classList.add('in-view'))}
 </script>
