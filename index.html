@@ -4,61 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Profil PT ZORA STORE INDONESIA — layanan jual beli akun game dan pembuatan website.">
+  <meta name="description" content="Profil PT ZORA STORE INDONESIA. Layanan jual beli akun game dan pembuatan website.">
   <title>PT ZORA STORE INDONESIA</title>
   <style>
-    :root{--blue:#174ea6;--blue-dark:#102f61;--orange:#f28a2e;--ink:#17243a;--muted:#64748b;--line:#e5eaf1;--paper:#fff;--soft:#f5f8fc}
+    :root{--blue:#174ea6;--deep:#102f61;--orange:#f28a2e;--ink:#17243a;--muted:#64748b;--line:#e5eaf1;--soft:#f5f8fc}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-    header{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94)}
+    header{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:28px}
     .brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;letter-spacing:.035em}
     .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff}
     .brand-mark svg{width:22px;height:22px}
     .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:2px}
-    .links{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:600;color:#40516a}
-    .links a:hover{color:var(--blue)}
-    .hero{padding:104px 0 96px;background:linear-gradient(115deg,#f5f8fd 0%,#fff 58%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-    .hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #e4ebf5;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 45px #f8fafd,0 0 0 90px #fbfcfe;pointer-events:none}
+    .links{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:650;color:#40516a}
+    .links a{transition:color .2s}.links a:hover,.links a:focus-visible{color:var(--orange)}
+    .hero{padding:104px 0 96px;background:linear-gradient(115deg,#f5f8fd 0%,#fff 62%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #e4ebf5;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 45px #f8fafd,0 0 0 90px #fbfcfe;pointer-events:none;animation:orbit 18s linear infinite}
+    .hero-content{position:relative;z-index:1}
     .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .eyebrow:before{content:"";width:28px;height:3px;background:var(--orange);border-radius:4px}
-    h1{max-width:760px;font-size:clamp(38px,6vw,68px);line-height:1.06;letter-spacing:-.055em;margin:22px 0 20px;color:var(--blue-dark)}
-    .hero p{max-width:590px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}
+    h1{max-width:760px;font-size:clamp(38px,6vw,68px);line-height:1.06;letter-spacing:-.055em;margin:22px 0 20px;color:var(--deep)}
+    .hero p{max-width:610px;color:var(--muted);font-size:16px;line-height:1.85;margin:0}
     .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:7px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
-    .btn:hover{transform:translateY(-2px)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:7px;font-size:13px;font-weight:750;transition:transform .22s,background .22s,box-shadow .22s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 9px 20px #102f611c}
     .primary{background:var(--blue);color:#fff}.primary:hover{background:#103f8c}
-    .secondary{border:1px solid #cbd6e5;color:var(--blue-dark);background:#fff}
+    .secondary{border:1px solid #cbd6e5;color:var(--deep);background:#fff}
     section{padding:82px 0}
-    .section-head{max-width:650px;margin-bottom:34px}
-    .section-head h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;color:var(--blue-dark);margin:13px 0}
-    .section-head p{font-size:15px;line-height:1.8;color:var(--muted);margin:0}
+    .section-head{max-width:680px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;color:var(--deep);margin:13px 0}
+    .section-head p{font-size:15px;line-height:1.85;color:var(--muted);margin:0}
     .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-    .about-copy{font-size:15px;line-height:1.9;color:#526176}
-    .about-panel{background:var(--blue-dark);color:#fff;padding:34px;border-radius:12px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-copy{font-size:15px;line-height:1.95;color:#526176;margin:0}
+    .about-panel{background:var(--deep);color:#fff;padding:34px;border-radius:12px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .about-panel:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff20;border-radius:50%;right:-40px;bottom:-65px;box-shadow:0 0 0 24px #ffffff08}
     .about-panel span{font-size:11px;letter-spacing:.16em;color:#b9c9e1;font-weight:700}
-    .about-panel strong{font-size:27px;line-height:1.25;letter-spacing:-.03em;max-width:330px}
+    .about-panel strong{font-size:27px;line-height:1.25;letter-spacing:-.03em;max-width:330px;position:relative;z-index:1}
     .accent{width:44px;height:4px;background:var(--orange);border-radius:4px}
     .services{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px;min-height:220px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px;min-height:285px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-6px);border-color:#b9cbe6;box-shadow:0 16px 34px #102f610e}
     .icon{width:46px;height:46px;border-radius:9px;background:#edf3fc;color:var(--blue);display:grid;place-items:center;margin-bottom:24px}
     .icon svg{width:23px;height:23px}
-    .card h3{font-size:19px;letter-spacing:-.02em;margin:0 0 9px;color:var(--blue-dark)}
-    .card p{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
-    footer{padding:26px 0;background:#fff}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#778397;font-size:12px}
-    .footer-name{font-weight:800;color:var(--blue-dark);letter-spacing:.04em}
-    .contact{background:#fff}
+    .card h3{font-size:19px;letter-spacing:-.02em;margin:0 0 10px;color:var(--deep)}
+    .card p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+    .card ul{padding-left:18px;margin:14px 0 0;color:#526176;font-size:13px;line-height:1.9}
     .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .contact-item{border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}
-    .contact-item span{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-    .contact-item a,.contact-item strong{font-size:14px;font-weight:700;color:var(--blue-dark);overflow-wrap:anywhere}
+    .contact-item{border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0;transition:transform .22s,border-color .22s}
+    .contact-item:hover{transform:translateY(-4px);border-color:#b9cbe6}
+    .contact-item span{display:block;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+    .contact-item a,.contact-item strong{font-size:14px;font-weight:750;color:var(--deep);overflow-wrap:anywhere}
     .contact-item a:hover{color:var(--orange)}
-    @media(max-width:700px){.wrap{width:min(100% - 36px,560px)}header{height:68px}.links{gap:16px;font-size:12px}.hero{padding:78px 0 72px}.hero:after{right:-240px;opacity:.65}section{padding:64px 0}.about-grid{grid-template-columns:1fr;gap:28px}.about-panel{min-height:180px}.cards{grid-template-columns:1fr}.card{min-height:unset}.footer-inner{align-items:flex-start;flex-direction:column;gap:8px}}
+    footer{padding:26px 0;background:#fff;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#778397;font-size:12px}
+    .footer-name{font-weight:800;color:var(--deep);letter-spacing:.04em}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.22s}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:700px){.wrap{width:min(100% - 36px,560px)}header{height:68px}.links{gap:16px;font-size:12px}.hero{padding:78px 0 72px}.hero:after{right:-240px;opacity:.65}section{padding:64px 0}.about-grid{grid-template-columns:1fr;gap:28px}.about-panel{min-height:185px}.cards{grid-template-columns:1fr}.card{min-height:unset}.contact-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column;gap:8px}}
     @media(max-width:390px){.brand{font-size:12px}.links{gap:11px;font-size:11px}.brand-mark{width:34px;height:34px}}
   </style>
 </head>
@@ -71,67 +80,97 @@
       </a>
       <nav class="links" aria-label="Navigasi utama">
         <a href="#tentang">Tentang</a>
-        <a href="#layanan">Layanan</a>\n        <a href="#kontak">Kontak</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#kontak">Kontak</a>
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero" id="beranda">
-      <div class="wrap">
+      <div class="wrap hero-content">
         <div class="eyebrow">PT ZORA STORE INDONESIA</div>
         <h1>Layanan digital dan kebutuhan gaming.</h1>
-        <p>PT ZORA STORE INDONESIA bergerak di bidang jual beli akun game dan jasa pembuatan website.</p>
+        <p>PT ZORA STORE INDONESIA menjalankan kegiatan usaha di bidang jual beli akun game dan jasa pembuatan website. Kami menghadirkan layanan digital yang berfokus pada kebutuhan pengguna, komunitas gaming, dan pelaku usaha.</p>
         <div class="actions">
-          <a class="btn primary" href="#layanan">Lihat Layanan</a>
-          <a class="btn secondary" href="#tentang">Tentang Perusahaan</a>
+          <a class="btn primary" href="#layanan">Jelajahi Layanan</a>
+          <a class="btn secondary" href="#kontak">Hubungi Perusahaan</a>
         </div>
       </div>
     </section>
-
     <section id="tentang">
       <div class="wrap about-grid">
-        <div>
+        <div class="reveal">
           <div class="eyebrow">Tentang Kami</div>
           <div class="section-head"><h2>PT ZORA STORE INDONESIA</h2></div>
-          <p class="about-copy">PT ZORA STORE INDONESIA adalah perusahaan yang berfokus pada layanan jual beli akun game dan pengembangan website. Perusahaan menyediakan layanan untuk kebutuhan digital dan gaming.</p>
+          <p class="about-copy">PT ZORA STORE INDONESIA adalah perusahaan yang berfokus pada dua bidang layanan digital, yaitu jual beli akun game dan pengembangan website. Kegiatan usaha ini ditujukan untuk membantu kebutuhan transaksi di bidang gaming serta menyediakan solusi website bagi individu, komunitas, dan bisnis.</p>
         </div>
-        <div class="about-panel">
+        <div class="about-panel reveal delay-1">
           <span>RUANG LINGKUP USAHA</span>
           <strong>Gaming marketplace &amp; website development.</strong>
           <div class="accent"></div>
         </div>
       </div>
     </section>
-
     <section class="services" id="layanan">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div class="eyebrow">Layanan</div>
-          <h2>Layanan Perusahaan</h2>
+          <h2>Bidang Layanan Perusahaan</h2>
+          <p>Dua bidang utama yang menjadi fokus kegiatan PT ZORA STORE INDONESIA.</p>
         </div>
         <div class="cards">
-          <article class="card">
+          <article class="card reveal">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a3 3 0 0 1 2.9 2.2l1 4A2.3 2.3 0 0 1 19.7 17H18l-2-2H8l-2 2H4.3A2.3 2.3 0 0 1 2.1 14.2l1-4A3 3 0 0 1 6 8Z"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/></svg></div>
             <h3>Jual Beli Akun Game</h3>
-            <p>Layanan jual beli akun game.</p>
+            <p>Layanan yang mempertemukan kebutuhan pengguna dalam jual beli akun game. Informasi akun, ketentuan transaksi, dan kesepakatan antara pihak terkait perlu diperjelas sebelum transaksi dilakukan.</p>
+            <ul><li>Informasi akun dan detail yang relevan</li><li>Komunikasi mengenai ketentuan transaksi</li><li>Konfirmasi kesepakatan sebelum proses dilanjutkan</li></ul>
           </article>
-          <article class="card">
+          <article class="card reveal delay-1">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M8 4v4m-1 5-2 2 2 2m5-4 2 2-2 2m4-4h2"/></svg></div>
             <h3>Jasa Pembuatan Website</h3>
-            <p>Pembuatan website untuk kebutuhan bisnis, profil perusahaan, dan toko online.</p>
+            <p>Layanan pengembangan website yang disesuaikan dengan tujuan dan kebutuhan pemilik usaha, organisasi, komunitas, maupun proyek digital.</p>
+            <ul><li>Website profil perusahaan atau bisnis</li><li>Website katalog dan toko online</li><li>Website informasi, komunitas, dan kebutuhan khusus</li></ul>
           </article>
         </div>
       </div>
     </section>
+    <section class="contact" id="kontak">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Kontak</div>
+          <h2>Hubungi PT ZORA STORE INDONESIA</h2>
+          <p>Untuk pertanyaan mengenai layanan dan kerja sama, silakan hubungi perusahaan melalui informasi berikut.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item reveal"><span>Email</span><a href="mailto:ptzorastoreindonesia@gmail.com">ptzorastoreindonesia@gmail.com</a></div>
+          <div class="contact-item reveal delay-1"><span>WhatsApp</span><a href="https://wa.me/6285783231584" target="_blank" rel="noopener">085783231584 (ZORA)</a></div>
+          <div class="contact-item reveal delay-2"><span>Alamat</span><strong>Sumatera Selatan, Indonesia</strong></div>
+        </div>
+      </div>
+    </section>
   </main>
-
   <footer>
     <div class="wrap footer-inner">
       <span class="footer-name">PT ZORA STORE INDONESIA</span>
       <span>© <span id="year">2026</span> PT ZORA STORE INDONESIA</span>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>
