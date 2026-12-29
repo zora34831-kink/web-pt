@@ -52,6 +52,12 @@
     footer{padding:26px 0;background:#fff}
     .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#778397;font-size:12px}
     .footer-name{font-weight:800;color:var(--blue-dark);letter-spacing:.04em}
+    .contact{background:#fff}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .contact-item{border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}
+    .contact-item span{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+    .contact-item a,.contact-item strong{font-size:14px;font-weight:700;color:var(--blue-dark);overflow-wrap:anywhere}
+    .contact-item a:hover{color:var(--orange)}
     @media(max-width:700px){.wrap{width:min(100% - 36px,560px)}header{height:68px}.links{gap:16px;font-size:12px}.hero{padding:78px 0 72px}.hero:after{right:-240px;opacity:.65}section{padding:64px 0}.about-grid{grid-template-columns:1fr;gap:28px}.about-panel{min-height:180px}.cards{grid-template-columns:1fr}.card{min-height:unset}.footer-inner{align-items:flex-start;flex-direction:column;gap:8px}}
     @media(max-width:390px){.brand{font-size:12px}.links{gap:11px;font-size:11px}.brand-mark{width:34px;height:34px}}
   </style>
@@ -65,7 +71,7 @@
       </a>
       <nav class="links" aria-label="Navigasi utama">
         <a href="#tentang">Tentang</a>
-        <a href="#layanan">Layanan</a>
+        <a href="#layanan">Layanan</a>\n        <a href="#kontak">Kontak</a>
       </nav>
     </div>
   </header>
